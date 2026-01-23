@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Talal Amjad Syed – Macintosh, 1984</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      :root {
+        --mac-bg: #c3c3c3;
+        --mac-window-bg: #f5f5f5;
+        --mac-border-dark: #5d5d5d;
+        --mac-border-light: #ffffff;
+        --menu-bg: #e3e3e3;
+        --text-main: #000000;
+        --text-muted: #3f3f3f;
+        --accent: #0044cc;
+        --font-ui: -apple-system, system-ui, "Chicago", "Geneva", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+      }
+
+      body {
+        font-family: var(--font-ui);
+        background: repeating-linear-gradient(
+            45deg,
+            #d3d3d3,
+            #d3d3d3 2px,
+            #c3c3c3 2px,
+            #c3c3c3 4px
+          );
+        color: var(--text-main);
+        overflow: hidden;
+      }
+
+      /* MENU BAR */
+
+      .menu-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 24px;
+        background: var(--menu-bg);
+        display: flex;
+        align-items: center;
+        padding: 0 8px;
+        border-bottom: 2px solid var(--mac-border-dark);
+        font-size: 12px;
+        z-index: 10;
+      }
+
+      .menu-apple {
+        font-size: 14px;
+        margin-right: 10px;
+      }
+
+      .menu-title {
+        font-weight: bold;
+        margin-right: 16px;
+      }
+
+      .menu-items {
+        display: flex;
+        gap: 12px;
+      }
+
+      .menu-items span {
+        cursor: default;
+      }
+
+      /* DESKTOP */
+
+      .desktop {
+        position: absolute;
+        top: 24px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 18px;
+      }
+
+      /* WINDOW */
+
+      .window {
+        position: absolute;
+        top: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(900px, 96%);
+        height: calc(100% - 80px);
+        background: var(--mac-window-bg);
+        border-top: 2px solid var(--mac-border-light);
+        border-left: 2px solid var(--mac-border-light);
+        border-right: 2px solid var(--mac-border-dark);
+        border-bottom: 2px solid var(--mac-border-dark);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .window-titlebar {
+        height: 22px;
+        background: #d6d6d6;
+        border-bottom: 1px solid var(--mac-border-dark);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 6px;
+        font-size: 12px;
+      }
+
+      .window-buttons {
+        display: flex;
+        gap: 3px;
+      }
+
+      .window-btn {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 1px solid var(--mac-border-dark);
+        background: #f5f5f5;
+      }
+
+      .window-title {
+        flex: 1;
+        text-align: center;
+      }
+
+      .window-body {
+        flex: 1;
+        display: flex;
+        overflow: hidden;
+      }
+
+      /* SIDEBAR / TABS */
+
+      .sidebar {
+        width: 170px;
+        border-right: 1px solid var(--mac-border-dark);
+        background: #e7e7e7;
+        padding: 6px 4px;
+        font-size: 12px;
+      }
+
+      .sidebar-title {
+        font-weight: bold;
+        margin-bottom: 6px;
+      }
+
+      .sidebar-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .sidebar-item {
+        padding: 4px 6px;
+        margin-bottom: 2px;
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+
+      .sidebar-item.active {
+        background: #c5c5c5;
+        border-color: var(--mac-border-dark);
+      }
+
+      .sidebar-item:hover {
+        background: #d4d4d4;
+      }
+
+      /* CONTENT AREA */
+
+      .content {
+        flex: 1;
+        padding: 10px 14px;
+        overflow: auto;
+        font-size: 13px;
+      }
+
+      .content h2 {
+        margin: 0 0 6px;
+        font-size: 14px;
+      }
+
+      .content h3 {
+        margin: 8px 0 2px;
+        font-size: 13px;
+      }
+
+      .content p {
+        margin: 2px 0;
+      }
+
+      .muted {
+        color: var(--text-muted);
+      }
+
+      .section-block {
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+        border-bottom: 1px dotted #b0b0b0;
+      }
+
+      .section-block:last-child {
+        border-bottom: none;
+      }
+
+      ul {
+        margin: 4px 0 4px 16px;
+        padding: 0;
+      }
+
+      li {
+        margin-bottom: 2px;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* DESKTOP ICON (OPTIONAL) */
+
+      .desktop-icon {
+        position: absolute;
+        top: 32px;
+        left: 20px;
+        text-align: center;
+        font-size: 11px;
+        color: var(--text-main);
+        cursor: default;
+      }
+
+      .desktop-icon-box {
+        width: 40px;
+        height: 32px;
+        margin: 0 auto 4px;
+        border: 1px solid var(--mac-border-dark);
+        background: #eeeeee;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 720px) {
+        .window {
+          top: 32px;
+          height: calc(100% - 60px);
+        }
+
+        .sidebar {
+          width: 130px;
+        }
+
+        body {
+          overflow: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- MENU BAR -->
+    <div class="menu-bar">
+      <div class="menu-apple"></div>
+      <div class="menu-title">Macintosh HD</div>
+      <div class="menu-items">
+        <span>File</span>
+        <span>Edit</span>
+        <span>View</span>
+        <span>Special</span>
+      </div>
+    </div>
+
+    <!-- DESKTOP -->
+    <div class="desktop">
+      <div class="desktop-icon">
+        <div class="desktop-icon-box"></div>
+        <div>Talal</div>
+      </div>
+
+      <!-- MAIN WINDOW -->
+      <div class="window">
+        <div class="window-titlebar">
+          <div class="window-buttons">
+            <div class="window-btn"></div>
+            <div class="window-btn"></div>
+          </div>
+          <div class="window-title">About Talal Amjad Syed</div>
+          <div style="width: 32px;"></div>
+        </div>
+
+        <div class="window-body">
+          <!-- LEFT: SIDEBAR -->
+          <div class="sidebar">
+            <div class="sidebar-title">Sections</div>
+            <ul class="sidebar-list">
+              <li class="sidebar-item active" data-section="about">
+                About
+              </li>
+              <li class="sidebar-item" data-section="education">
+                Education
+              </li>
+              <li class="sidebar-item" data-section="experience">
+                Experience
+              </li>
+              <li class="sidebar-item" data-section="projects">
+                Projects
+              </li>
+              <li class="sidebar-item" data-section="leadership">
+                Leadership
+              </li>
+              <li class="sidebar-item" data-section="skills">
+                Skills
+              </li>
+              <li class="sidebar-item" data-section="contact">
+                Contact
+              </li>
+            </ul>
+          </div>
+
+          <!-- RIGHT: CONTENT -->
+          <div class="content">
+            <!-- ABOUT -->
+            <div class="content-section" id="section-about">
+              <div class="section-block">
+                <h2>Talal Amjad Syed</h2>
+                <p>
+                  Masters in Computer Science student at Florida International
+                  University, focused on AI/ML and Software Engineering.
+                </p>
+              </div>
+              <div class="section-block">
+                <h3>Quick Links</h3>
+                <p>
+                  <strong>GitHub:</strong>
+                  <a href="https://github.com/syedtalal30" target="_blank"
+                    >github.com/syedtalal30</a
+                  >
+                </p>
+                <p>
+                  <strong>LinkedIn:</strong>
+                  <a
+                    href="https://linkedin.com/in/stalalamjad"
+                    target="_blank"
+                    >linkedin.com/in/stalalamjad</a
+                  >
+                </p>
+              </div>
+            </div>
+
+            <!-- EDUCATION -->
+            <div class="content-section" id="section-education" style="display:none;">
+              <div class="section-block">
+                <h2>Education</h2>
+              </div>
+              <div class="section-block">
+                <h3>Florida International University (FIU)</h3>
+                <p class="muted">Miami, Florida · January 2025 - Present</p>
+                <p>Masters in Computer Science</p>
+                <p class="muted">
+                  Relevant Coursework: Data Structures and Algorithms, Machine
+                  Learning, Artificial Intelligence, Software Design, Software
+                  Engineering, CyberSecurity and Cryptography.
+                </p>
+              </div>
+              <div class="section-block">
+                <h3>Osmania University</h3>
+                <p class="muted">Hyderabad, India · August 2020 - June 2024</p>
+                <p>Bachelors in Computer Science and Engineering</p>
+              </div>
+            </div>
+
+            <!-- EXPERIENCE -->
+            <div class="content-section" id="section-experience" style="display:none;">
+              <div class="section-block">
+                <h2>Experience</h2>
+              </div>
+
+              <div class="section-block">
+                <h3>Graduate Research Assistant (Software Engineer)</h3>
+                <p class="muted">
+                  Florida International University · January 2025 – Present
+                </p>
+                <ul>
+                  <li>
+                    Studied over 10 existing research papers. Working with a
+                    research team at FIU based in Miami and optimized API
+                    performance by 50% reducing cost on AWS and made queries
+                    faster.
+                  </li>
+                  <li>
+                    Constructed 4 CI/CD pipelines to facilitate the development
+                    process of the API and the database by making automated
+                    updates to the infrastructure every time a change was made
+                    to the repository.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="section-block">
+                <h3>Software Engineer</h3>
+                <p class="muted">
+                  TechnoSoft Solutions · January 2024 – December 2024
+                </p>
+                <ul>
+                  <li>
+                    Designed a modern scheduling component to improve
+                    robustness, scalability, and traffic monitoring.
+                  </li>
+                  <li>
+                    Implemented backend server components in Java to enable
+                    secure user data exports.
+                  </li>
+                  <li>
+                    Designed and implemented unit tests to ensure system
+                    integrity and have maximum code coverage.
+                  </li>
+                  <li>
+                    Authored design documents and implemented features such as
+                    email notifications and export cancellation.
+                  </li>
+                  <li>
+                    Engineered critical RPC endpoints to ensure secure API data
+                    exchanges, improving data retrieval safety.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- PROJECTS -->
+            <div class="content-section" id="section-projects" style="display:none;">
+              <div class="section-block">
+                <h2>Projects</h2>
+              </div>
+
+              <div class="section-block">
+                <h3>OuSPARK</h3>
+                <p class="muted">
+                  Automated academic result analytics for university students
+                </p>
+                <ul>
+                  <li>
+                    Engineered ETL Pipelines to ingest, clean and transform
+                    20,00+ academic records, enabling automated reporting.
+                  </li>
+                  <li>
+                    Designed a cross-platform application with Flutter,
+                    providing students with advance results analytics tools.
+                  </li>
+                  <li>
+                    Evaluated and integrated AI architectures to enhance
+                    automated academic reporting, ensuring compliance with
+                    Responsible AI practices and data safety protocols.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="section-block">
+                <h3>TGPT</h3>
+                <p class="muted">Generative Language Model (AI)</p>
+                <ul>
+                  <li>
+                    Accomplished the development of a character-level Generative
+                    Pre-trained Transformer (GPT), by implementing multi-head
+                    self-attention, positional embeddings, and residual
+                    connections.
+                  </li>
+                  <li>
+                    Optimized training efficiency by implementing block-sized
+                    context windows and dropout layers, ensuring the model could
+                    generate coherent text sequences after iterative training
+                    cycles.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- LEADERSHIP -->
+            <div class="content-section" id="section-leadership" style="display:none;">
+              <div class="section-block">
+                <h2>Leadership Experience</h2>
+              </div>
+
+              <div class="section-block">
+                <h3>Core Team Member</h3>
+                <p class="muted">
+                  Google Developers Student Club (GDSC) · 2022 – 2023
+                </p>
+                <ul>
+                  <li>
+                    Google Developer Student Club (GDSC) Extended Core Team
+                    Member for the 2022-2023 academic year, responsible for
+                    fostering a developer community by co-organizing technical
+                    workshops and events.
+                  </li>
+                  <li>
+                    Taught AI and ML (RNN and LSTM) sequence-to-sequence models
+                    through hands-on generation projects.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- SKILLS -->
+            <div class="content-section" id="section-skills" style="display:none;">
+              <div class="section-block">
+                <h2>Technical Skills</h2>
+              </div>
+
+              <div class="section-block">
+                <h3>Programming Languages</h3>
+                <p class="muted">
+                  Python (Proficient), Java (Proficient), C (Intermediate),
+                  Swift, JavaScript, SQL, HTML, CSS
+                </p>
+              </div>
+
+              <div class="section-block">
+                <h3>Frameworks &amp; Tools</h3>
+                <p class="muted">
+                  PyTorch, TensorFlow, Keras, Flask, Jupyter Notebook, Vue.js,
+                  Git, AWS, Terraform, Figma
+                </p>
+              </div>
+
+              <div class="section-block">
+                <h3>Languages</h3>
+                <p class="muted">English (Fluent), Urdu (Fluent, Native)</p>
+              </div>
+            </div>
+
+            <!-- CONTACT -->
+            <div class="content-section" id="section-contact" style="display:none;">
+              <div class="section-block">
+                <h2>Contact</h2>
+              </div>
+
+              <div class="section-block">
+                <p>
+                  <strong>Phone:</strong>
+                  <a href="tel:+17863253298">+1 786 325 3298</a>
+                </p>
+                <p>
+                  <strong>Email:</strong>
+                  <a href="mailto:stamjad7@gmail.com">stamjad7@gmail.com</a>
+                </p>
+                <p>
+                  <strong>GitHub:</strong>
+                  <a href="https://github.com/syedtalal30" target="_blank"
+                    >github.com/syedtalal30</a
+                  >
+                </p>
+                <p>
+                  <strong>LinkedIn:</strong>
+                  <a
+                    href="https://linkedin.com/in/stalalamjad"
+                    target="_blank"
+                    >linkedin.com/in/stalalamjad</a
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Simple sidebar tab switcher
+      const items = document.querySelectorAll(".sidebar-item");
+      const sections = document.querySelectorAll(".content-section");
+
+      items.forEach((item) => {
+        item.addEventListener("click", () => {
+          const target = item.getAttribute("data-section");
+
+          items.forEach((i) => i.classList.remove("active"));
+          item.classList.add("active");
+
+          sections.forEach((sec) => {
+            if (sec.id === "section-" + target) {
+              sec.style.display = "block";
+            } else {
+              sec.style.display = "none";
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
